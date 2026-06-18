@@ -682,7 +682,7 @@ def run_phase1(
     rank_acc = compute_ranking_accuracy(scores, stability_np, all_pairs_global)
     spearman = compute_spearman(scores, stability_np)
     print(f"  Ranking accuracy : {rank_acc:.3f}  (target > 0.73)")
-    print(f"  Spearman ρ       : {spearman:.3f}  (target > 0.60)")
+    print(f"  Spearman rho     : {spearman:.3f}  (target > 0.60)")
 
     # ----------------------------------------------------------------
     # Write outputs
@@ -694,7 +694,7 @@ def run_phase1(
         "contact", "spread", "wrap", "opposition", "penetration",
         "attn_w0", "attn_w1", "attn_w2", "attn_w3", "attn_w4",
     ]
-    with open(csv_path, "w", newline="") as f:
+    with open(csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(all_rows)
@@ -713,7 +713,7 @@ def run_phase1(
 
     # 4) validation_summary.txt
     val_path = os.path.join(output_dir, "validation_summary.txt")
-    with open(val_path, "w") as f:
+    with open(val_path, "w", encoding="utf-8") as f:
         f.write("Phase 1 Validation Summary\n")
         f.write("==========================\n\n")
         f.write(f"Total frames        : {len(features_np)}\n")
@@ -724,7 +724,7 @@ def run_phase1(
         f.write(f"Stability min       : {stability_np.min():.4f}\n")
         f.write(f"Stability max       : {stability_np.max():.4f}\n\n")
         f.write(f"Ranking accuracy    : {rank_acc:.4f}  (target > 0.73)\n")
-        f.write(f"Spearman ρ (model vs stability) : {spearman:.4f}  (target > 0.60)\n")
+        f.write(f"Spearman rho (model vs stability) : {spearman:.4f}  (target > 0.60)\n")
         f.write("\nPer-sequence alpha values:\n")
         for sid, a in seq_alphas.items():
             f.write(f"  {sid}: alpha={a:.4f}\n")

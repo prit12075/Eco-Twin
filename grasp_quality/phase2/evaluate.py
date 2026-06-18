@@ -178,7 +178,7 @@ def evaluate_dataset(
     }
 
     print(f"  Frames        : {result['n_frames']}")
-    print(f"  Spearman ρ    : {rho:.3f}  [{rho_lo:.3f}, {rho_hi:.3f}]  (target > 0.60)")
+    print(f"  Spearman rho  : {rho:.3f}  [{rho_lo:.3f}, {rho_hi:.3f}]  (target > 0.60)")
     print(f"  Ranking acc   : {rank_acc:.3f}  (target > 0.73)")
     print(f"  ECE           : {ece:.4f}  (target < 0.05)")
 
@@ -288,13 +288,13 @@ if __name__ == "__main__":
 
     # Write summary
     summary_path = os.path.join(args.output_dir, "evaluation_summary.txt")
-    with open(summary_path, "w") as f:
+    with open(summary_path, "w", encoding="utf-8") as f:
         f.write("Phase 2 Evaluation Summary\n")
         f.write("==========================\n\n")
         for r in all_results:
             f.write(f"Dataset: {r['dataset']}\n")
             f.write(f"  Frames       : {r['n_frames']}\n")
-            f.write(f"  Spearman ρ   : {r['spearman_rho']:.4f}  [{r['spearman_lo']:.4f}, {r['spearman_hi']:.4f}]\n")
+            f.write(f"  Spearman rho : {r['spearman_rho']:.4f}  [{r['spearman_lo']:.4f}, {r['spearman_hi']:.4f}]\n")
             f.write(f"  Ranking acc  : {r['ranking_acc']:.4f}\n")
             f.write(f"  ECE          : {r['ece']:.4f}\n\n")
     print(f"\nSummary written to {summary_path}")
