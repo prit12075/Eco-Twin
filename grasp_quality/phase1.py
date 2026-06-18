@@ -475,14 +475,15 @@ def train_combiner(
 ) -> LearnedQualityCombiner:
     model = LearnedQualityCombiner().to(DEVICE)
     opt   = optim.Adam(model.parameters(), lr=lr)
-    scheduler = optim.lr_scheduler.OneCycleLR(
-        opt, max_lr=lr, epochs=epochs,
-        steps_per_epoch=max(1, len(pairs_all) // batch_size),
-    )
-
     dataset    = PairDataset(features_all, pairs_all)
     dataloader = torch.utils.data.DataLoader(
         dataset, batch_size=batch_size, shuffle=True, num_workers=0
+    )
+
+    steps_per_epoch = max(1, math.ceil(len(pairs_all) / batch_size))
+    scheduler = optim.lr_scheduler.OneCycleLR(
+        opt, max_lr=lr, epochs=epochs,
+        steps_per_epoch=steps_per_epoch,
     )
 
     stab_tensor = torch.tensor(stability_all, dtype=torch.float32).to(DEVICE)
@@ -616,7 +617,10 @@ def run_phase1(
             verts = joints  # stub: use joints as vertex proxy when mesh unavailable
             feat  = compute_five_features(joints, verts, obj_pts, alpha)
             features_seq.append(feat)
-            contact_arrays.append(feat[0:1].repeat(5))  # use contact mean as 5-d proxy
+            # Use all 5 per-finger contacts; recompute separately so variance is real
+            tips    = joints[16:21]
+            c5      = compute_per_finger_contact(tips, obj_pts, alpha)
+            contact_arrays.append(c5)
 
         stability_seq = compute_temporal_stability(contact_arrays, k)
 
