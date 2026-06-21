@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+.env
+
+# Next.js
+frontend/.next/
+frontend/out/
+frontend/node_modules/
+
+# Misc
+.DS_Store
+*.log
